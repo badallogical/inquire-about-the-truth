@@ -1,0 +1,1252 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Inquiries about the truth</title>
+    <meta name="claude:search"
+        content="Interactive study guide to the four varnas (brahmana, kshatriya, vaishya, shudra) from Bhagavad-gita, Srimad-Bhagavatam and Caitanya-caritamrta. Tap a body figure, compare verses, try scenarios and a quiz. Also known as varnashrama dharma chart.">
+    <meta name="claude:viewport-fit-sides" content="cover">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap">
+    <style>
+        /* Layout: single study scroll; signature = tappable Virāṭ-puruṣa figure driving a detail panel */
+        :root {
+            --bg: #fff3c9;
+            --card: #fffdf3;
+            --ink: #3f1a00;
+            --mute: #7a4a1c;
+            --line: #efc766;
+            --accent: #a84300;
+            --saf: #ff8a00;
+            --yel: #ffcc1f;
+            --br: #9a5200;
+            --ks: #b3261e;
+            --va: #4f6a12;
+            --sh: #8c2a5c;
+            --disp: 'Marcellus', Georgia, serif;
+            --body: 'Mukta', system-ui, sans-serif;
+            --deva: 'Tiro Devanagari Sanskrit', serif
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #2a1000;
+                --card: #3d1a03;
+                --ink: #fff1c7;
+                --mute: #f0c98a;
+                --line: #85480f;
+                --accent: #ffc533;
+                --saf: #ff9416;
+                --yel: #ffd23c;
+                --br: #ffc247;
+                --ks: #ff9c85;
+                --va: #c5da6a;
+                --sh: #ffa3cb;
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #2a1000;
+            --card: #3d1a03;
+            --ink: #fff1c7;
+            --mute: #f0c98a;
+            --line: #85480f;
+            --accent: #ffc533;
+            --saf: #ff9416;
+            --yel: #ffd23c;
+            --br: #ffc247;
+            --ks: #ff9c85;
+            --va: #c5da6a;
+            --sh: #ffa3cb;
+            color-scheme: dark
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font: 17px/1.55 var(--body);
+            padding-left: max(16px, env(safe-area-inset-left, 0px));
+            padding-right: max(16px, env(safe-area-inset-right, 0px))
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding-block: 20px 60px
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: var(--disp);
+            font-weight: 400;
+            line-height: 1.2;
+            text-wrap: balance;
+            margin: 0
+        }
+
+        h1 {
+            font-size: clamp(2rem, 8vw, 3.4rem)
+        }
+
+        h2 {
+            font-size: 1.65rem;
+            margin-bottom: 6px
+        }
+
+        h3 {
+            font-size: 1.2rem
+        }
+
+        p {
+            margin: 8px 0
+        }
+
+        nav {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            z-index: 11;
+            background: var(--bg);
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0 0 auto;
+            height: env(safe-area-inset-top, 0px);
+            background: var(--bg);
+            z-index: 12
+        }
+
+        nav a {
+            white-space: nowrap;
+            color: var(--ink);
+            text-decoration: none;
+            padding: 4px 12px;
+            border: 1px solid var(--line);
+            border-radius: 99px;
+            font-size: .92rem
+        }
+
+        section {
+            margin-top: 52px;
+            scroll-margin-top: 64px
+        }
+
+        .lead {
+            color: var(--mute);
+            max-width: 65ch
+        }
+
+        button {
+            font: inherit;
+            color: var(--ink);
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 8px 14px;
+            cursor: pointer;
+            text-align: left
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        summary:focus-visible,
+        g:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px
+        }
+
+        button[aria-pressed="true"] {
+            background: var(--ink);
+            color: var(--bg);
+            border-color: var(--ink)
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0
+        }
+
+        .verse {
+            text-align: center;
+            margin: 14px 0;
+            padding: 16px 8px;
+            border-block: 1px solid var(--line)
+        }
+
+        .dv {
+            font-family: var(--deva);
+            font-size: 1.2rem;
+            line-height: 1.9
+        }
+
+        .tr {
+            font-style: italic;
+            color: var(--mute);
+            font-size: .95rem
+        }
+
+        .hide-tr .tr {
+            display: none
+        }
+
+        .ref {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: .9rem
+        }
+
+        .figwrap {
+            display: grid;
+            grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+            margin-top: 14px
+        }
+
+        .figwrap svg {
+            width: 100%;
+            height: auto;
+            max-width: 260px;
+            margin: 0 auto;
+            display: block
+        }
+
+        @media(max-width:640px) {
+            .figwrap {
+                grid-template-columns: minmax(0, 1fr)
+            }
+
+            .figwrap svg {
+                max-width: 220px
+            }
+        }
+
+        .limb {
+            cursor: pointer
+        }
+
+        .limb path,
+        .limb circle {
+            opacity: .38;
+            transition: opacity .2s
+        }
+
+        .limb.on path,
+        .limb.on circle {
+            opacity: 1
+        }
+
+        .limb.on text {
+            font-size: 16px
+        }
+
+        .limb text {
+            fill: var(--ink);
+            font: 700 13px var(--body)
+        }
+
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-top: 5px solid var(--c);
+            border-radius: 10px;
+            padding: 16px;
+            min-width: 0
+        }
+
+        .panel h3 {
+            color: var(--c)
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 8px 0;
+            padding: 0;
+            list-style: none
+        }
+
+        .chips li {
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 3px 10px;
+            background: var(--card);
+            font-size: .95rem
+        }
+
+        .chips b {
+            font-family: var(--deva);
+            font-weight: 400;
+            margin-right: 6px
+        }
+
+        .grid4 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px
+        }
+
+        @media(max-width:560px) {
+            .grid4 {
+                grid-template-columns: minmax(0, 1fr)
+            }
+        }
+
+        .box {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 14px;
+            min-width: 0
+        }
+
+        .scroll {
+            overflow-x: auto
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 520px;
+            font-size: .95rem
+        }
+
+        th,
+        td {
+            border: 1px solid var(--line);
+            padding: 7px 9px;
+            text-align: left;
+            vertical-align: top
+        }
+
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin: 12px 0
+        }
+
+        .steps button {
+            width: 100%
+        }
+
+        details {
+            border-bottom: 1px solid var(--line);
+            padding: 10px 0
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 700
+        }
+
+        .fb {
+            min-height: 1.5em;
+            font-weight: 500
+        }
+
+        a {
+            color: var(--accent)
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                transition: none !important;
+                scroll-behavior: auto !important
+            }
+        }
+
+        body {
+            background: linear-gradient(180deg, var(--bg), color-mix(in srgb, var(--saf) 18%, var(--bg)) 50%, var(--bg))
+        }
+
+        .hero {
+            text-align: center
+        }
+
+        .hero .art {
+            width: 100%;
+            max-width: 520px;
+            height: auto;
+            display: block;
+            margin: 0 auto
+        }
+
+        .hero .lead {
+            margin-inline: auto
+        }
+
+        .hero .row {
+            justify-content: center
+        }
+
+        h2 {
+            color: var(--accent)
+        }
+
+        h2::after {
+            content: "";
+            display: block;
+            width: 88px;
+            height: 6px;
+            margin-top: 6px;
+            border-radius: 9px;
+            background: linear-gradient(90deg, var(--saf), var(--yel), var(--saf));
+            background-size: 200% 100%;
+            animation: flow 3s linear infinite
+        }
+
+        nav a {
+            background: var(--card)
+        }
+
+        nav a:hover {
+            background: var(--yel);
+            color: #3f1a00
+        }
+
+        .verse {
+            background: var(--card);
+            border: 2px solid var(--line);
+            border-radius: 18px
+        }
+
+        button {
+            border: 2px solid var(--line);
+            border-radius: 99px;
+            transition: transform .15s
+        }
+
+        button:hover {
+            transform: translateY(-2px)
+        }
+
+        .steps button {
+            border-radius: 14px
+        }
+
+        button[aria-pressed="true"] {
+            background: linear-gradient(135deg, #ffcc1f, #ff8a00);
+            color: #3f1a00;
+            border-color: #e06c00
+        }
+
+        .box,
+        .panel {
+            border-radius: 18px
+        }
+
+        .spin {
+            transform-box: view-box;
+            animation: spin 60s linear infinite
+        }
+
+        .sway {
+            transform-box: fill-box;
+            transform-origin: 50% 0;
+            animation: sway 3.5s ease-in-out infinite alternate
+        }
+
+        .flame {
+            transform-box: fill-box;
+            transform-origin: 50% 100%;
+            animation: flick .9s ease-in-out infinite alternate
+        }
+
+        .float {
+            animation: float 4s ease-in-out infinite alternate
+        }
+
+        .limb.on path,
+        .limb.on circle {
+            animation: glow 1.8s ease-in-out infinite alternate
+        }
+
+        .icon {
+            width: 64px;
+            height: 64px;
+            display: block;
+            animation: float 3s ease-in-out infinite alternate
+        }
+
+        .wheel {
+            width: 100%;
+            max-width: 360px;
+            display: block;
+            margin: 16px auto
+        }
+
+        .wheel text {
+            fill: var(--ink);
+            font: 700 14px var(--body)
+        }
+
+        .orbit {
+            stroke-dasharray: 4 10;
+            animation: dash 2s linear infinite
+        }
+
+        .pop {
+            animation: pop .45s ease-out
+        }
+
+        .petal {
+            position: fixed;
+            top: -20px;
+            width: 12px;
+            height: 18px;
+            border-radius: 80% 0 80% 0;
+            background: var(--saf);
+            opacity: .55;
+            pointer-events: none;
+            animation: fall linear infinite;
+            z-index: 1
+        }
+
+        .still *,
+        .still *::before,
+        .still *::after {
+            animation: none !important
+        }
+
+        .still .petal {
+            display: none
+        }
+
+        @keyframes flow {
+            to {
+                background-position: 200% 0
+            }
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        @keyframes sway {
+            from {
+                transform: rotate(-7deg)
+            }
+
+            to {
+                transform: rotate(7deg)
+            }
+        }
+
+        @keyframes flick {
+            from {
+                transform: scale(1, .85)
+            }
+
+            to {
+                transform: scale(.85, 1.15)
+            }
+        }
+
+        @keyframes float {
+            to {
+                transform: translateY(-6px)
+            }
+        }
+
+        @keyframes glow {
+            to {
+                filter: brightness(1.3) drop-shadow(0 0 7px var(--yel))
+            }
+        }
+
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -28
+            }
+        }
+
+        @keyframes pop {
+            from {
+                transform: translateY(8px) scale(.98)
+            }
+        }
+
+        @keyframes fall {
+            to {
+                transform: translate(60px, 110vh) rotate(540deg)
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important
+            }
+
+            .petal {
+                display: none
+            }
+        }
+
+        a.verse {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+            transition: transform .15s, border-color .15s
+        }
+
+        a.verse:hover {
+            transform: translateY(-3px);
+            border-color: var(--saf)
+        }
+
+        .go {
+            display: block;
+            margin-top: 6px;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: .9rem
+        }
+
+        body {
+            margin: 0
+        }
+    </style>
+</head>
+
+<body>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="ic0" viewBox="0 0 64 64">
+            <path d="M6 36 Q19 29 32 37 Q45 29 58 36 V54 Q45 47 32 55 Q19 47 6 54Z" fill="none" stroke="currentColor"
+                stroke-width="4" stroke-linejoin="round" />
+            <path d="M32 6 Q44 18 32 29 Q20 18 32 6Z" fill="currentColor" />
+        </symbol>
+        <symbol id="ic1" viewBox="0 0 64 64">
+            <path d="M18 5 Q58 32 18 59" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+            <path d="M18 5 V59 M6 32 H56 M46 23 L58 32 L46 41" fill="none" stroke="currentColor" stroke-width="3"
+                stroke-linejoin="round" />
+        </symbol>
+        <symbol id="ic2" viewBox="0 0 64 64">
+            <path d="M32 60 V14 M20 60 Q22 36 12 22 M44 60 Q42 36 52 22" fill="none" stroke="currentColor"
+                stroke-width="4" stroke-linecap="round" />
+            <g fill="currentColor">
+                <ellipse cx="32" cy="10" rx="5" ry="9" />
+                <ellipse cx="11" cy="17" rx="5" ry="9" transform="rotate(-35 11 17)" />
+                <ellipse cx="53" cy="17" rx="5" ry="9" transform="rotate(35 53 17)" />
+                <ellipse cx="25" cy="28" rx="4" ry="8" transform="rotate(-35 25 28)" />
+                <ellipse cx="39" cy="28" rx="4" ry="8" transform="rotate(35 39 28)" />
+            </g>
+        </symbol>
+        <symbol id="ic3" viewBox="0 0 64 64">
+            <path d="M6 36 Q14 58 32 58 Q50 58 58 36 L46 38 Q40 48 32 48 Q24 48 18 38Z" fill="currentColor" />
+            <path d="M32 8 C46 -2 58 18 32 34 C6 18 18 -2 32 8Z" fill="none" stroke="currentColor" stroke-width="4" />
+        </symbol>
+    </svg>
+    <main id="top">
+        <header class="hero">
+            <svg class="art" viewBox="0 0 520 260" aria-hidden="true">
+                <g class="spin" style="transform-origin:260px 150px">
+                    <path d="M253 62 L260 8 L267 62Z" fill="var(--yel)" transform="rotate(0.0 260 150)" />
+                    <path d="M253 62 L260 8 L267 62Z" fill="var(--saf)" transform="rotate(22.5 260 150)" />
+                    <path d="M253 62 L260 8 L267 62Z" fill="var(--yel)" transform="rotate(45.0 260 150)" />
+                    <path d="M253 62 L260 8 L267 62Z" fill="var(--saf)" transform="rotate(67.5 260 150)" />
+                    <path d="M253 62 L260 8 L267 62Z" fill="var(--yel)" transform="rotate(90.0 260 150)" />
+                    <path d="M253 62 L260 8 L267 62Z" fill="var(--saf)" transform="rotate(112.5 260 150)" />
+                    <path d="M253 62 L260 8 L267 62Z" fill="var(--yel)" transform="rotate(135.0 260 150)" />
+                    <path d="M253 62 L260 8 L267 62Z" fill="var(--saf)" transform="rotate(157.5 260 150)" />
+                    <path d="M253 62 L260 8 L267 62Z" fill="var(--yel)" transform="rotate(180.0 260 150)" />
+                    <path d="M253 62 L260 8 L267 62Z" fill="var(--saf)" transform="rotate(202.5 260 150)" />
+                    <path d="M253 62 L260 8 L267 62Z" fill="var(--yel)" transform="rotate(225.0 260 150)" />
+                    <path d="M253 62 L260 8 L267 62Z" fill="var(--saf)" transform="rotate(247.5 260 150)" />
+                    <path d="M253 62 L260 8 L267 62Z" fill="var(--yel)" transform="rotate(270.0 260 150)" />
+                    <path d="M253 62 L260 8 L267 62Z" fill="var(--saf)" transform="rotate(292.5 260 150)" />
+                    <path d="M253 62 L260 8 L267 62Z" fill="var(--yel)" transform="rotate(315.0 260 150)" />
+                    <path d="M253 62 L260 8 L267 62Z" fill="var(--saf)" transform="rotate(337.5 260 150)" />
+                </g>
+                <circle cx="260" cy="150" r="74" fill="var(--yel)" /><text x="260" y="152" text-anchor="middle"
+                    font-size="54" fill="#8a3200" style="font-family:var(--deva)">ॐ</text>
+                <g class="float">
+                    <path d="M260 232 Q238 200 260 170 Q282 200 260 232Z" fill="#ffb000" stroke="#a84300"
+                        stroke-width="1.5" transform="rotate(-75 260 232)" />
+                    <path d="M260 232 Q238 200 260 170 Q282 200 260 232Z" fill="#ffb000" stroke="#a84300"
+                        stroke-width="1.5" transform="rotate(-37 260 232)" />
+                    <path d="M260 232 Q238 200 260 170 Q282 200 260 232Z" fill="#ffb000" stroke="#a84300"
+                        stroke-width="1.5" transform="rotate(37 260 232)" />
+                    <path d="M260 232 Q238 200 260 170 Q282 200 260 232Z" fill="#ffb000" stroke="#a84300"
+                        stroke-width="1.5" transform="rotate(75 260 232)" />
+                    <path d="M260 232 Q238 200 260 156 Q282 200 260 232Z" fill="#ff8a00" stroke="#a84300"
+                        stroke-width="1.5" transform="rotate(-18 260 232)" />
+                    <path d="M260 232 Q238 200 260 156 Q282 200 260 232Z" fill="#ff8a00" stroke="#a84300"
+                        stroke-width="1.5" transform="rotate(18 260 232)" />
+                    <path d="M260 232 Q238 200 260 142 Q282 200 260 232Z" fill="#ffcc1f" stroke="#a84300"
+                        stroke-width="1.5" transform="rotate(0 260 232)" />
+                </g>
+                <path d="M60 242 Q260 262 460 242" fill="none" stroke="var(--saf)" stroke-width="4" />
+                <g transform="translate(90 222)">
+                    <path class="flame" d="M0 -26 Q10 -12 0 -2 Q-10 -12 0 -26Z" fill="#ffcc1f" stroke="#ff6a00"
+                        stroke-width="2" />
+                    <path d="M-22 0 H22 Q16 18 0 18 Q-16 18 -22 0Z" fill="#b84a00" />
+                </g>
+                <g transform="translate(430 222)">
+                    <path class="flame" d="M0 -26 Q10 -12 0 -2 Q-10 -12 0 -26Z" fill="#ffcc1f" stroke="#ff6a00"
+                        stroke-width="2" />
+                    <path d="M-22 0 H22 Q16 18 0 18 Q-16 18 -22 0Z" fill="#b84a00" />
+                </g>
+                <g class="sway" style="animation-delay:-0.0s">
+                    <path d="M20 6 V36" stroke="#8a5a00" />
+                    <circle cx="20" cy="14" r="7" fill="#ffcc1f" />
+                    <circle cx="20" cy="27" r="7" fill="#ff8a00" />
+                    <path d="M20 38 q9 8 0 18 q-9 -10 0 -18Z" fill="#6b8e23" />
+                </g>
+                <g class="sway" style="animation-delay:-0.4s">
+                    <path d="M60 6 V49" stroke="#8a5a00" />
+                    <circle cx="60" cy="14" r="7" fill="#ffcc1f" />
+                    <circle cx="60" cy="27" r="7" fill="#ff8a00" />
+                    <circle cx="60" cy="40" r="7" fill="#ffcc1f" />
+                    <path d="M60 51 q9 8 0 18 q-9 -10 0 -18Z" fill="#6b8e23" />
+                </g>
+                <g class="sway" style="animation-delay:-0.8s">
+                    <path d="M100 6 V36" stroke="#8a5a00" />
+                    <circle cx="100" cy="14" r="7" fill="#ffcc1f" />
+                    <circle cx="100" cy="27" r="7" fill="#ff8a00" />
+                    <path d="M100 38 q9 8 0 18 q-9 -10 0 -18Z" fill="#6b8e23" />
+                </g>
+                <g class="sway" style="animation-delay:-1.2s">
+                    <path d="M140 6 V49" stroke="#8a5a00" />
+                    <circle cx="140" cy="14" r="7" fill="#ffcc1f" />
+                    <circle cx="140" cy="27" r="7" fill="#ff8a00" />
+                    <circle cx="140" cy="40" r="7" fill="#ffcc1f" />
+                    <path d="M140 51 q9 8 0 18 q-9 -10 0 -18Z" fill="#6b8e23" />
+                </g>
+                <g class="sway" style="animation-delay:-1.6s">
+                    <path d="M180 6 V36" stroke="#8a5a00" />
+                    <circle cx="180" cy="14" r="7" fill="#ffcc1f" />
+                    <circle cx="180" cy="27" r="7" fill="#ff8a00" />
+                    <path d="M180 38 q9 8 0 18 q-9 -10 0 -18Z" fill="#6b8e23" />
+                </g>
+                <g class="sway" style="animation-delay:-2.0s">
+                    <path d="M220 6 V49" stroke="#8a5a00" />
+                    <circle cx="220" cy="14" r="7" fill="#ffcc1f" />
+                    <circle cx="220" cy="27" r="7" fill="#ff8a00" />
+                    <circle cx="220" cy="40" r="7" fill="#ffcc1f" />
+                    <path d="M220 51 q9 8 0 18 q-9 -10 0 -18Z" fill="#6b8e23" />
+                </g>
+                <g class="sway" style="animation-delay:-2.4s">
+                    <path d="M260 6 V36" stroke="#8a5a00" />
+                    <circle cx="260" cy="14" r="7" fill="#ffcc1f" />
+                    <circle cx="260" cy="27" r="7" fill="#ff8a00" />
+                    <path d="M260 38 q9 8 0 18 q-9 -10 0 -18Z" fill="#6b8e23" />
+                </g>
+                <g class="sway" style="animation-delay:-2.8s">
+                    <path d="M300 6 V49" stroke="#8a5a00" />
+                    <circle cx="300" cy="14" r="7" fill="#ffcc1f" />
+                    <circle cx="300" cy="27" r="7" fill="#ff8a00" />
+                    <circle cx="300" cy="40" r="7" fill="#ffcc1f" />
+                    <path d="M300 51 q9 8 0 18 q-9 -10 0 -18Z" fill="#6b8e23" />
+                </g>
+                <g class="sway" style="animation-delay:-3.2s">
+                    <path d="M340 6 V36" stroke="#8a5a00" />
+                    <circle cx="340" cy="14" r="7" fill="#ffcc1f" />
+                    <circle cx="340" cy="27" r="7" fill="#ff8a00" />
+                    <path d="M340 38 q9 8 0 18 q-9 -10 0 -18Z" fill="#6b8e23" />
+                </g>
+                <g class="sway" style="animation-delay:-3.6s">
+                    <path d="M380 6 V49" stroke="#8a5a00" />
+                    <circle cx="380" cy="14" r="7" fill="#ffcc1f" />
+                    <circle cx="380" cy="27" r="7" fill="#ff8a00" />
+                    <circle cx="380" cy="40" r="7" fill="#ffcc1f" />
+                    <path d="M380 51 q9 8 0 18 q-9 -10 0 -18Z" fill="#6b8e23" />
+                </g>
+                <g class="sway" style="animation-delay:-4.0s">
+                    <path d="M420 6 V36" stroke="#8a5a00" />
+                    <circle cx="420" cy="14" r="7" fill="#ffcc1f" />
+                    <circle cx="420" cy="27" r="7" fill="#ff8a00" />
+                    <path d="M420 38 q9 8 0 18 q-9 -10 0 -18Z" fill="#6b8e23" />
+                </g>
+                <g class="sway" style="animation-delay:-4.4s">
+                    <path d="M460 6 V49" stroke="#8a5a00" />
+                    <circle cx="460" cy="14" r="7" fill="#ffcc1f" />
+                    <circle cx="460" cy="27" r="7" fill="#ff8a00" />
+                    <circle cx="460" cy="40" r="7" fill="#ffcc1f" />
+                    <path d="M460 51 q9 8 0 18 q-9 -10 0 -18Z" fill="#6b8e23" />
+                </g>
+                <g class="sway" style="animation-delay:-4.8s">
+                    <path d="M500 6 V36" stroke="#8a5a00" />
+                    <circle cx="500" cy="14" r="7" fill="#ffcc1f" />
+                    <circle cx="500" cy="27" r="7" fill="#ff8a00" />
+                    <path d="M500 38 q9 8 0 18 q-9 -10 0 -18Z" fill="#6b8e23" />
+                </g>
+            </svg>
+            <p class="ref">Inquiries about the truth · a study guide from revealed scripture</p>
+            <h1>Chātur-varṇya: four kinds of work, one purpose</h1>
+            <p class="lead">Society is described as one body with four functions. A person's varṇa is recognised by
+                <b>guṇa</b> (qualities) and <b>karma</b> (work). The goal of all four is to please Śrī Hari.</p>
+            <div class="verse">
+                <div class="dv">चातुर्वर्ण्यं मया सृष्टं गुणकर्मविभागशः ।<br>तस्य कर्तारमपि मां विद्ध्यकर्तारमव्ययम् ॥
+                </div>
+                <div class="tr">cātur-varṇyaṁ mayā sṛṣṭaṁ guṇa-karma-vibhāgaśaḥ / tasya kartāram api māṁ viddhy
+                    akartāram avyayam</div>
+                <p>Kṛṣṇa says He created the four divisions according to qualities and work, yet He remains the
+                    unchanging non-doer. <span class="ref">Gītā 4.13</span></p>
+            </div>
+            <div class="row"><button id="trBtn" aria-pressed="true">Transliteration: on</button><button id="moBtn"
+                    aria-pressed="false">Pause animation</button></div>
+        </header>
+
+        <nav aria-label="Sections">
+            <a href="#body">The body</a><a href="#all">Common duties</a><a href="#compare">Compare</a><a href="#six">Six
+                duties</a><a href="#birth">Birth or quality?</a><a href="#goal">The goal</a><a
+                href="#myths">Doubts</a><a href="#quiz">Quiz</a><a href="#teach">Teach it</a><a href="#refs">Sources</a>
+        </nav>
+
+        <section id="wheel">
+            <h2>One centre, four services</h2>
+            <p class="lead">Each varṇa does different work. All four are meant to please Śrī Hari (ŚB 1.2.13).</p>
+            <svg class="wheel" viewBox="0 0 360 380" role="img"
+                aria-label="Four varnas around one centre, pleasing Hari">
+                <circle class="orbit" cx="180" cy="180" r="122" fill="none" stroke="var(--saf)" stroke-width="4" />
+                <path class="orbit" d="M180 58 L180 180" stroke="var(--saf)" stroke-width="3" fill="none" />
+                <path class="orbit" d="M302 180 L180 180" stroke="var(--saf)" stroke-width="3" fill="none" />
+                <path class="orbit" d="M180 302 L180 180" stroke="var(--saf)" stroke-width="3" fill="none" />
+                <path class="orbit" d="M58 180 L180 180" stroke="var(--saf)" stroke-width="3" fill="none" />
+                <circle cx="180" cy="180" r="50" fill="var(--yel)" /><text x="180" y="177" text-anchor="middle"
+                    style="fill:#3f1a00">Hari-</text><text x="180" y="195" text-anchor="middle"
+                    style="fill:#3f1a00">toṣaṇam</text>
+                <circle cx="180" cy="58" r="36" fill="var(--card)" stroke="var(--br)" stroke-width="4" />
+                <g transform="translate(156 34) scale(.75)" style="color:var(--br)">
+                    <use href="#ic0" width="64" height="64" />
+                </g><text x="180" y="112" text-anchor="middle">Brāhmaṇa</text>
+                <circle cx="302" cy="180" r="36" fill="var(--card)" stroke="var(--ks)" stroke-width="4" />
+                <g transform="translate(278 156) scale(.75)" style="color:var(--ks)">
+                    <use href="#ic1" width="64" height="64" />
+                </g><text x="302" y="234" text-anchor="middle">Kṣatriya</text>
+                <circle cx="180" cy="302" r="36" fill="var(--card)" stroke="var(--va)" stroke-width="4" />
+                <g transform="translate(156 278) scale(.75)" style="color:var(--va)">
+                    <use href="#ic2" width="64" height="64" />
+                </g><text x="180" y="356" text-anchor="middle">Vaiśya</text>
+                <circle cx="58" cy="180" r="36" fill="var(--card)" stroke="var(--sh)" stroke-width="4" />
+                <g transform="translate(34 156) scale(.75)" style="color:var(--sh)">
+                    <use href="#ic3" width="64" height="64" />
+                </g><text x="58" y="234" text-anchor="middle">Śūdra</text>
+            </svg>
+        </section>
+
+        <section id="body">
+            <h2>Tap the body of the Lord</h2>
+            <p class="lead">The four varṇas appear from the face, arms, thighs and feet of the Supreme Person (ŚB
+                11.5.2). Every limb is needed, and every limb serves the whole.</p>
+            <div class="verse">
+                <div class="dv">मुखबाहूरुपादेभ्यः पुरुषस्याश्रमैः सह ।<br>चत्वारो जज्ञिरे वर्णा गुणैर्विप्रादयः पृथक् ॥
+                </div>
+                <div class="tr">mukha-bāhūru-pādebhyaḥ puruṣasyāśramaiḥ saha / catvāro jajñire varṇā guṇair viprādayaḥ
+                    pṛthak</div>
+                <span class="ref">Bhāgavatam 11.5.2</span>
+            </div>
+            <div class="row" id="vBtns"></div>
+            <div class="figwrap">
+                <svg viewBox="0 0 260 400" role="group" aria-label="Figure with four selectable parts">
+                    <circle cx="130" cy="58" r="52" fill="none" stroke="var(--accent)" stroke-width="2"
+                        stroke-dasharray="2 6" />
+                    <g class="limb" data-v="0" tabindex="0" role="button" aria-label="Face, brahmana">
+                        <circle cx="130" cy="58" r="34" fill="var(--br)" /><text x="4" y="40">Face</text>
+                    </g>
+                    <g class="limb" data-v="1" tabindex="0" role="button" aria-label="Arms, kshatriya">
+                        <path
+                            d="M92 108 Q50 118 34 168 L22 228 L44 234 L62 176 Q72 148 96 142Z M168 108 Q210 118 226 168 L238 228 L216 234 L198 176 Q188 148 164 142Z"
+                            fill="var(--ks)" /><text x="4" y="120">Arms</text>
+                    </g>
+                    <path d="M94 100 Q130 90 166 100 L158 196 L102 196Z" fill="var(--line)" />
+                    <g class="limb" data-v="2" tabindex="0" role="button" aria-label="Thighs, vaishya">
+                        <path d="M100 200 L160 200 L170 296 L140 296 L130 228 L120 296 L90 296Z" fill="var(--va)" />
+                        <text x="196" y="270">Thighs</text>
+                    </g>
+                    <g class="limb" data-v="3" tabindex="0" role="button" aria-label="Legs and feet, shudra">
+                        <path
+                            d="M92 300 L120 300 L116 368 L118 386 L74 386 L94 368Z M140 300 L168 300 L166 368 L186 386 L142 386 L144 368Z"
+                            fill="var(--sh)" /><text x="196" y="360">Feet</text>
+                    </g>
+                </svg>
+                <div class="panel" id="panel" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section id="all">
+            <h2>First, what every human shares</h2>
+            <p class="lead">Before the four divisions, Nārada Muni lists thirty qualities meant for <b>all</b> people.
+                By them the Lord, the Soul of all, is pleased (ŚB 7.11.8–12).</p>
+            <ul class="chips" id="thirty"></ul>
+            <p class="lead">The last nine (highlighted) are the nine practices of devotion.</p>
+        </section>
+
+        <section id="compare">
+            <h2>Compare all four</h2>
+            <p class="lead">The Gītā names the natural work. The Bhāgavatam names the symptoms by which each is
+                recognised.</p>
+            <div class="row" id="cmpBtns"></div>
+            <div class="grid4" id="cmp"></div>
+        </section>
+
+        <section id="six">
+            <h2>The six duties, and who may do which</h2>
+            <p class="lead">The brāhmaṇa has six occupational duties: studying, teaching, worshipping, leading others in
+                worship, giving charity and accepting charity. A kṣatriya may do five of them, but should not accept
+                charity (ŚB 7.11.14).</p>
+            <div class="verse">
+                <div class="dv">विप्रस्याध्ययनादीनि षडन्यस्याप्रतिग्रहः ।<br>राज्ञो वृत्तिः प्रजागोप्तुरविप्राद्वा
+                    करादिभिः ॥</div>
+                <div class="tr">viprasyādhyayanādīni ṣaḍ-anyasyāpratigrahaḥ / rājño vṛttiḥ prajā-goptur aviprād vā
+                    karādibhiḥ</div>
+                <span class="ref">Bhāgavatam 7.11.14</span>
+            </div>
+            <div class="verse">
+                <div class="dv">वैश्यस्तु वार्तावृत्तिः स्यान्नित्यं ब्रह्मकुलानुगः ।<br>शूद्रस्य द्विजशुश्रूषा
+                    वृत्तिश्च स्वामिनो भवेत् ॥</div>
+                <div class="tr">vaiśyas tu vārtā-vṛttiḥ syān nityaṁ brahma-kulānugaḥ / śūdrasya dvija-śuśrūṣā vṛttiś ca
+                    svāmino bhavet</div>
+                <span class="ref">Bhāgavatam 7.11.15</span>
+            </div>
+            <div class="scroll">
+                <table>
+                    <tr>
+                        <th>Varṇa</th>
+                        <th>Livelihood (ŚB 7.11.14–15)</th>
+                    </tr>
+                    <tr>
+                        <td style="color:var(--br)"><b>Brāhmaṇa</b></td>
+                        <td>The six brahminical duties</td>
+                    </tr>
+                    <tr>
+                        <td style="color:var(--ks)"><b>Kṣatriya</b></td>
+                        <td>Protecting subjects and levying taxes, but not on brāhmaṇas</td>
+                    </tr>
+                    <tr>
+                        <td style="color:var(--va)"><b>Vaiśya</b></td>
+                        <td>Farming, cow protection and trade, guided by brāhmaṇas</td>
+                    </tr>
+                    <tr>
+                        <td style="color:var(--sh)"><b>Śūdra</b></td>
+                        <td>Serving the other three, maintained by the master</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <section id="birth">
+            <h2>Birth or quality?</h2>
+            <div class="verse">
+                <div class="dv">यस्य यल्लक्षणं प्रोक्तं पुंसो वर्णाभिव्यञ्जकम् ।<br>यदन्यत्रापि दृश्येत तत्तेनैव
+                    विनिर्दिशेत् ॥</div>
+                <div class="tr">yasya yal lakṣaṇaṁ proktaṁ puṁso varṇābhivyañjakam / yad anyatrāpi dṛśyeta tat tenaiva
+                    vinirdiśet</div>
+                <p>If the symptoms of a varṇa are seen in someone born elsewhere, he should be designated by those
+                    symptoms. <span class="ref">Bhāgavatam 7.11.35</span></p>
+            </div>
+            <p class="lead">Śrīla Prabhupāda's purport states that birth is not the essential symptom. Try it:</p>
+            <div class="box">
+                <p id="scQ"></p>
+                <div class="row" id="scOpts"></div>
+                <p class="fb" id="scFb" aria-live="polite"></p>
+                <button id="scNext">Next person</button>
+            </div>
+        </section>
+
+        <section id="goal">
+            <h2>Where does it lead?</h2>
+            <div class="verse">
+                <div class="dv">अतः पुम्भिर्द्विजश्रेष्ठा वर्णाश्रमविभागशः ।<br>स्वनुष्ठितस्य धर्मस्य
+                    संसिद्धिर्हरितोषणम् ॥</div>
+                <div class="tr">ataḥ pumbhir dvija-śreṣṭhā varṇāśrama-vibhāgaśaḥ / svanuṣṭhitasya dharmasya saṁsiddhir
+                    hari-toṣaṇam</div>
+                <p>The perfection of duty well done, in any varṇa and āśrama, is that Hari is pleased. <span
+                        class="ref">Bhāgavatam 1.2.13</span></p>
+            </div>
+            <div class="verse">
+                <div class="dv">धर्मः स्वनुष्ठितः पुंसां विष्वक्सेनकथासु यः ।<br>नोत्पादयेद्यदि रतिं श्रम एव हि केवलम् ॥
+                </div>
+                <div class="tr">dharmaḥ svanuṣṭhitaḥ puṁsāṁ viṣvaksena-kathāsu yaḥ / notpādayed yadi ratiṁ śrama eva hi
+                    kevalam</div>
+                <p>Duty that does not awaken attraction for hearing about the Lord is only wasted labour. <span
+                        class="ref">Bhāgavatam 1.2.8</span></p>
+            </div>
+            <div class="verse">
+                <div class="dv">यतः प्रवृत्तिर्भूतानां येन सर्वमिदं ततम् ।<br>स्वकर्मणा तमभ्यर्च्य सिद्धिं विन्दति मानवः
+                    ॥</div>
+                <div class="tr">yataḥ pravṛttir bhūtānāṁ yena sarvam idaṁ tatam / sva-karmaṇā tam abhyarcya siddhiṁ
+                    vindati mānavaḥ</div>
+                <p>By worshipping, through one's own work, the source of all beings who pervades everything, a person
+                    attains perfection. <span class="ref">Gītā 18.46</span></p>
+            </div>
+            <h3>The conversation of Mahāprabhu and Rāmānanda Rāya</h3>
+            <p class="lead">Caitanya Mahāprabhu asks for the goal of life and its scriptural proof. Tap each answer to
+                see His reply (CC Madhya 8.57–68).</p>
+            <div class="steps" id="steps"></div>
+            <div class="box" id="stepInfo" aria-live="polite"></div>
+        </section>
+
+        <section id="myths">
+            <h2>Common doubts</h2>
+            <details>
+                <summary>"Varṇa is fixed by birth."</summary>
+                <p>ŚB 7.11.35 says to recognise a person by the symptoms. Gītā 4.13 speaks of guṇa and karma.</p>
+            </details>
+            <details>
+                <summary>"Only a brāhmaṇa can reach perfection."</summary>
+                <p>Gītā 18.45 says each person can attain perfection by being devoted to his own work. Gītā 9.32 says
+                    that women, vaiśyas and śūdras who take shelter of Kṛṣṇa also attain the supreme destination.</p>
+            </details>
+            <details>
+                <summary>"Then are all four the same in every way?"</summary>
+                <p>No. Their qualities and duties differ, and the texts instruct the śūdra to serve and honour the other
+                    three. The difference is in function. Spiritual perfection is open to each through devotion.</p>
+            </details>
+            <details>
+                <summary>"Following varṇāśrama is the highest goal."</summary>
+                <p>Viṣṇu Purāṇa 3.8.9 teaches it as worship of Viṣṇu, but Mahāprabhu called that answer external and
+                    asked for more. It is a foundation, and pure devotion goes beyond it.</p>
+            </details>
+            <details>
+                <summary>"One may give up duty immediately."</summary>
+                <p>Gītā 18.47–48 advises not abandoning one's natural work merely because it has faults, since every
+                    endeavour has some fault. Surrender (Gītā 18.66) is to be understood with guidance from guru and
+                    śāstra, not as an excuse for irresponsibility.</p>
+            </details>
+            <details>
+                <summary>"In Kali-yuga, who is what?"</summary>
+                <p>Prabhupāda writes in his purport to ŚB 7.11.18–20 that the system is largely lost and qualified
+                    persons are very rare. That is why character should be cultivated rather than a label claimed.</p>
+            </details>
+        </section>
+
+        <section id="quiz">
+            <h2>Check yourself</h2>
+            <div class="box">
+                <p class="ref" id="qNo"></p>
+                <p id="qText"></p>
+                <div class="steps" id="qOpts"></div>
+                <p class="fb" id="qFb" aria-live="polite"></p>
+                <button id="qNext">Next question</button>
+            </div>
+        </section>
+
+        <section id="teach">
+            <h2>Explain it in one minute</h2>
+            <ol>
+                <li><b>One body, four functions.</b> Head guides, arms protect, thighs sustain, legs serve (ŚB 11.5.2).
+                </li>
+                <li><b>Decided by qualities and work,</b> not by surname (Gītā 4.13, ŚB 7.11.35).</li>
+                <li><b>Everyone shares thirty qualities,</b> ending in the nine practices of devotion (ŚB 7.11.8–12).
+                </li>
+                <li><b>Work becomes worship</b> when offered to the Lord (Gītā 18.46).</li>
+                <li><b>The test of success:</b> is Hari pleased, and is love for hearing about Him growing? (ŚB 1.2.13,
+                    ŚB 1.2.8).</li>
+            </ol>
+            <p class="lead">Easy memory line: <b>ज्ञान · रक्षा · पोषण · सेवा</b> (knowledge, protection, nourishment,
+                service). This line is a study aid, not a verse.</p>
+        </section>
+
+        <section id="refs">
+            <h2>Sources</h2>
+            <p class="lead">All verses and links are from Vedabase, with Śrīla Prabhupāda's translations and purports.
+                English meanings on this page are short paraphrases. Tap any verse to read it in full.</p>
+            <ul>
+                <li><a href="https://vedabase.io/en/library/bg/4/13/" target="_blank" rel="noopener">Bhagavad-gītā
+                        4.13</a></li>
+                <li><a href="https://vedabase.io/en/library/bg/9/27/" target="_blank" rel="noopener">Bhagavad-gītā
+                        9.27</a></li>
+                <li><a href="https://vedabase.io/en/library/bg/9/32/" target="_blank" rel="noopener">Bhagavad-gītā
+                        9.32</a></li>
+                <li><a href="https://vedabase.io/en/library/bg/18/42/" target="_blank" rel="noopener">Bhagavad-gītā
+                        18.42</a></li>
+                <li><a href="https://vedabase.io/en/library/bg/18/43/" target="_blank" rel="noopener">Bhagavad-gītā
+                        18.43</a></li>
+                <li><a href="https://vedabase.io/en/library/bg/18/44/" target="_blank" rel="noopener">Bhagavad-gītā
+                        18.44</a></li>
+                <li><a href="https://vedabase.io/en/library/bg/18/45/" target="_blank" rel="noopener">Bhagavad-gītā
+                        18.45</a></li>
+                <li><a href="https://vedabase.io/en/library/bg/18/46/" target="_blank" rel="noopener">Bhagavad-gītā
+                        18.46</a></li>
+                <li><a href="https://vedabase.io/en/library/bg/18/47/" target="_blank" rel="noopener">Bhagavad-gītā
+                        18.47</a></li>
+                <li><a href="https://vedabase.io/en/library/bg/18/54/" target="_blank" rel="noopener">Bhagavad-gītā
+                        18.54</a></li>
+                <li><a href="https://vedabase.io/en/library/bg/18/66/" target="_blank" rel="noopener">Bhagavad-gītā
+                        18.66</a></li>
+                <li><a href="https://vedabase.io/en/library/sb/1/2/8/" target="_blank" rel="noopener">Śrīmad-Bhāgavatam
+                        1.2.8</a></li>
+                <li><a href="https://vedabase.io/en/library/sb/1/2/13/" target="_blank" rel="noopener">Śrīmad-Bhāgavatam
+                        1.2.13</a></li>
+                <li><a href="https://vedabase.io/en/library/sb/7/11/8-12/" target="_blank"
+                        rel="noopener">Śrīmad-Bhāgavatam 7.11.8–12</a></li>
+                <li><a href="https://vedabase.io/en/library/sb/7/11/14/" target="_blank"
+                        rel="noopener">Śrīmad-Bhāgavatam 7.11.14</a></li>
+                <li><a href="https://vedabase.io/en/library/sb/7/11/15/" target="_blank"
+                        rel="noopener">Śrīmad-Bhāgavatam 7.11.15</a></li>
+                <li><a href="https://vedabase.io/en/library/sb/7/11/18-20/" target="_blank"
+                        rel="noopener">Śrīmad-Bhāgavatam 7.11.18–20</a></li>
+                <li><a href="https://vedabase.io/en/library/sb/7/11/21/" target="_blank"
+                        rel="noopener">Śrīmad-Bhāgavatam 7.11.21</a></li>
+                <li><a href="https://vedabase.io/en/library/sb/7/11/22/" target="_blank"
+                        rel="noopener">Śrīmad-Bhāgavatam 7.11.22</a></li>
+                <li><a href="https://vedabase.io/en/library/sb/7/11/23/" target="_blank"
+                        rel="noopener">Śrīmad-Bhāgavatam 7.11.23</a></li>
+                <li><a href="https://vedabase.io/en/library/sb/7/11/24/" target="_blank"
+                        rel="noopener">Śrīmad-Bhāgavatam 7.11.24</a></li>
+                <li><a href="https://vedabase.io/en/library/sb/7/11/35/" target="_blank"
+                        rel="noopener">Śrīmad-Bhāgavatam 7.11.35</a></li>
+                <li><a href="https://vedabase.io/en/library/sb/10/14/3/" target="_blank"
+                        rel="noopener">Śrīmad-Bhāgavatam 10.14.3</a></li>
+                <li><a href="https://vedabase.io/en/library/sb/11/5/2/" target="_blank" rel="noopener">Śrīmad-Bhāgavatam
+                        11.5.2</a></li>
+                <li><a href="https://vedabase.io/en/library/sb/11/11/32/" target="_blank"
+                        rel="noopener">Śrīmad-Bhāgavatam 11.11.32</a></li>
+                <li><a href="https://vedabase.io/en/library/cc/madhya/8/57/" target="_blank"
+                        rel="noopener">Caitanya-caritāmṛta Madhya 8.57</a></li>
+                <li><a href="https://vedabase.io/en/library/cc/madhya/8/58/" target="_blank"
+                        rel="noopener">Caitanya-caritāmṛta Madhya 8.58</a></li>
+                <li><a href="https://vedabase.io/en/library/cc/madhya/8/68/" target="_blank"
+                        rel="noopener">Caitanya-caritāmṛta Madhya 8.68</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        const $ = id => document.getElementById(id);
+        const V = [
+            {
+                n: "Brāhmaṇa", d: "ब्राह्मण", c: "--br", limb: "Face", job: "Knowledge and spiritual guidance",
+                gita: ["18.42", "शमो दमस्तपः शौचं क्षान्तिरार्जवमेव च ।<br>ज्ञानं विज्ञानमास्तिक्यं ब्रह्मकर्म स्वभावजम् ॥", "śamo damas tapaḥ śaucaṁ kṣāntir ārjavam eva ca / jñānaṁ vijñānam āstikyaṁ brahma-karma svabhāva-jam",
+                    ["शम|control of mind", "दम|control of senses", "तप|austerity", "शौच|purity", "क्षान्ति|tolerance", "आर्जव|honesty", "ज्ञान|knowledge", "विज्ञान|realised wisdom", "आस्तिक्य|faith in God and śāstra"]],
+                sb: ["7.11.21", "शमो दमस्तपः शौचं सन्तोषः क्षान्तिरार्जवम् ।<br>ज्ञानं दयाच्युतात्मत्वं सत्यं च ब्रह्मलक्षणम् ॥", "śamo damas tapaḥ śaucaṁ santoṣaḥ kṣāntir ārjavam / jñānaṁ dayācyutātmatvaṁ satyaṁ ca brahma-lakṣaṇam",
+                    ["mind control", "sense control", "austerity", "cleanliness", "satisfaction", "forgiveness", "simplicity", "knowledge", "mercy", "knowing oneself as Acyuta's servant", "truthfulness"]],
+                today: "Example: a teacher who studies, lives cleanly and teaches to guide, not to sell knowledge."
+            },
+            {
+                n: "Kṣatriya", d: "क्षत्रिय", c: "--ks", limb: "Arms", job: "Protection and righteous leadership",
+                gita: ["18.43", "शौर्यं तेजो धृतिर्दाक्ष्यं युद्धे चाप्यपलायनम् ।<br>दानमीश्वरभावश्च क्षात्रं कर्म स्वभावजम् ॥", "śauryaṁ tejo dhṛtir dākṣyaṁ yuddhe cāpy apalāyanam / dānam īśvara-bhāvaś ca kṣātraṁ karma svabhāva-jam",
+                    ["शौर्य|heroism", "तेज|power", "धृति|determination", "दाक्ष्य|resourcefulness", "अपलायन|not fleeing battle", "दान|generosity", "ईश्वरभाव|leadership"]],
+                sb: ["7.11.22", "शौर्यं वीर्यं धृतिस्तेजस्त्यागश्चात्मजयः क्षमा ।<br>ब्रह्मण्यता प्रसादश्च सत्यं च क्षत्रलक्षणम् ॥", "śauryaṁ vīryaṁ dhṛtis tejas tyāgaś cātmajayaḥ kṣamā / brahmaṇyatā prasādaś ca satyaṁ ca kṣatra-lakṣaṇam",
+                    ["prowess in battle", "unconquerable", "patience", "strength to overpower", "charity", "self-conquest", "forgiveness", "loyalty to brahminical principles", "cheerfulness", "truthfulness"]],
+                today: "Example: a leader who stands firm, protects the weak and gives generously."
+            },
+            {
+                n: "Vaiśya", d: "वैश्य", c: "--va", limb: "Thighs", job: "Agriculture, cow protection and trade",
+                gita: ["18.44", "कृषिगोरक्ष्यवाणिज्यं वैश्यकर्म स्वभावजम् ।", "kṛṣi-go-rakṣya-vāṇijyaṁ vaiśya-karma svabhāva-jam",
+                    ["कृषि|farming", "गोरक्ष्य|cow protection", "वाणिज्य|trade"]],
+                sb: ["7.11.23", "देवगुर्वच्युते भक्तिस्त्रिवर्गपरिपोषणम् ।<br>आस्तिक्यमुद्यमो नित्यं नैपुण्यं वैश्यलक्षणम् ॥", "deva-gurv-acyute bhaktis tri-varga-paripoṣaṇam / āstikyam udyamo nityaṁ naipuṇyaṁ vaiśya-lakṣaṇam",
+                    ["devotion to devas, guru and Acyuta", "nurturing dharma, artha and kāma", "faith in śāstra", "constant enterprise", "skill in earning"]],
+                today: "Example: a farmer or business owner who produces honestly, cares for cows and supports dharma."
+            },
+            {
+                n: "Śūdra", d: "शूद्र", c: "--sh", limb: "Feet", job: "Service and assistance",
+                gita: ["18.44", "परिचर्यात्मकं कर्म शूद्रस्यापि स्वभावजम् ॥", "paricaryātmakaṁ karma śūdrasyāpi svabhāva-jam",
+                    ["परिचर्या|service to others"]],
+                sb: ["7.11.24", "शूद्रस्य सन्नतिः शौचं सेवा स्वामिन्यमायया ।<br>अमन्त्रयज्ञो ह्यस्तेयं सत्यं गोविप्ररक्षणम् ॥", "śūdrasya sannatiḥ śaucaṁ sevā svāminy amāyayā / amantra-yajño hy asteyaṁ satyaṁ go-vipra-rakṣaṇam",
+                    ["humble respect to the other three", "cleanliness", "service without duplicity", "sacrifice without mantras", "not stealing", "truthfulness", "protecting cows and brāhmaṇas"]],
+                today: "Example: a skilled worker or assistant who serves sincerely and honestly. Crafts are our illustration; the verse says service."
+            }];
+
+        const verse = a => `<div class="verse"><div class="dv">${a[1]}</div><div class="tr">${a[2]}</div></div>`;
+        const chips = l => `<ul class="chips">${l.map(x => { const p = x.split("|"); return p[1] ? `<li><b>${p[0]}</b>${p[1]}</li>` : `<li>${x}</li>` }).join("")}</ul>`;
+        function replay(id) { const e = $(id); e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop") }
+        function pick(i) {
+            replay("panel");
+            const v = V[i]; $("panel").style.setProperty("--c", `var(${v.c})`);
+            $("panel").innerHTML = `<svg class="icon" style="color:var(${v.c})" aria-hidden="true"><use href="#ic${i}"/></svg><h3>${v.d} · ${v.n}</h3><p><b>${v.limb}:</b> ${v.job}</p>
+ <p class="ref">Gītā ${v.gita[0]} · natural work</p>${verse(v.gita)}${chips(v.gita[3])}
+ <p class="ref">Bhāgavatam ${v.sb[0]} · symptoms</p>${verse(v.sb)}${chips(v.sb[3])}<p class="tr" style="display:block">${v.today}</p>`;
+            document.querySelectorAll(".limb").forEach(g => g.classList.toggle("on", +g.dataset.v === i));
+            [...$("vBtns").children].forEach((b, j) => b.setAttribute("aria-pressed", i === j));
+        }
+        function mk(parent, label, fn) { const b = document.createElement("button"); b.textContent = label; b.onclick = fn; $(parent).appendChild(b); return b }
+        V.forEach((v, i) => mk("vBtns", v.n, () => pick(i)));
+        document.querySelectorAll(".limb").forEach(g => { g.onclick = () => pick(+g.dataset.v); g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(+g.dataset.v) } } });
+        pick(0);
+
+        $("trBtn").onclick = e => { const off = document.body.classList.toggle("hide-tr"); e.target.setAttribute("aria-pressed", !off); e.target.textContent = "Transliteration: " + (off ? "off" : "on") };
+
+        const T = "truthfulness,mercy,austerity,cleanliness,tolerance,discernment,mind control,sense control,non-violence,celibacy,charity,study of śāstra,simplicity,satisfaction,serving saints,withdrawing from needless activity,seeing the futility of such activity,gravity in speech,knowing self apart from body,sharing food,seeing souls as the Lord's parts,hearing,chanting,remembering,service,worship,obeisance,servitorship,friendship,self-surrender".split(",");
+        $("thirty").innerHTML = T.map((t, i) => `<li${i > 20 ? ' style="border-color:var(--accent);border-width:2px"' : ''}>${i + 1}. ${t}</li>`).join("");
+
+        function cmp(k) {
+            $("cmp").innerHTML = V.map((v, n) => `<div class="box pop"><svg class="icon" style="color:var(${v.c})" aria-hidden="true"><use href="#ic${n}"/></svg><h3 style="color:var(${v.c})">${v.n}</h3><p class="ref">${k === "gita" ? "Gītā" : "ŚB"} ${v[k][0]}</p>${chips(v[k][3])}</div>`).join("");
+            [...$("cmpBtns").children].forEach((b, j) => b.setAttribute("aria-pressed", (j === 0) === (k === "gita")));
+        }
+        mk("cmpBtns", "Gītā: natural work", () => cmp("gita")); mk("cmpBtns", "Bhāgavatam: symptoms", () => cmp("sb")); cmp("gita");
+
+        const S = [
+            ["Born in a merchant family. He is peaceful, self-controlled, learned, merciful, truthful and devoted to teaching śāstra.", 0],
+            ["Born in a teacher's family. She loves farming, keeps cows and runs an honest trade with skill.", 2],
+            ["Born in a labourer's family. He is fearless, protects others, gives generously and leads well.", 1],
+            ["Born in a royal family. He is happiest assisting a master sincerely and without duplicity.", 3]];
+        let si = 0;
+        V.forEach((v, i) => mk("scOpts", v.n, () => { $("scFb").textContent = i === S[si][1] ? `Yes. The symptoms point to ${v.n}, whatever the family (ŚB 7.11.35).` : "Look at the qualities, not the family. Try again." }));
+        function sc() { $("scQ").textContent = S[si][0] + " Which varṇa?"; $("scFb").textContent = "" }
+        $("scNext").onclick = () => { si = (si + 1) % S.length; sc() }; sc();
+
+        const L = [
+            ["1. Perform varṇāśrama duties (8.57–58)", "External. Go further.", "Rāya quotes Viṣṇu Purāṇa 3.8.9: Viṣṇu is worshipped through proper varṇāśrama conduct."],
+            ["2. Offer the results to Kṛṣṇa (8.59–60)", "External. Go further.", "Gītā 9.27: whatever you do, eat, offer or give, offer it to Me."],
+            ["3. Give up duties and surrender (8.61–63)", "External. Go further.", "Rāya cites ŚB 11.11.32 and Gītā 18.66."],
+            ["4. Devotion mixed with knowledge (8.64–65)", "External. Go further.", "Rāya cites Gītā 18.54."],
+            ["5. Devotion free of speculation (8.66–67)", "Yes, this is it. Say more.", "ŚB 10.14.3: hear about the Lord from devotees with a humble life, in whatever position one is."],
+            ["6. Loving devotion, prema-bhakti (8.68 onward)", "Yes. Say still more.", "The conversation now rises into the mellows of pure love for Kṛṣṇa."]];
+        L.forEach((s, i) => mk("steps", s[0], () => step(i)));
+        function step(i) { replay("stepInfo"); setTimeout(() => { const n = ["57", "59", "61", "64", "66", "68"][i]; $("stepInfo").insertAdjacentHTML("beforeend", `<p><a href="https://vedabase.io/en/library/cc/madhya/8/${n}/" target="_blank" rel="noopener">Read CC Madhya 8.${n} on Vedabase ↗</a></p>`) }, 0); $("stepInfo").innerHTML = `<p><b>Mahāprabhu:</b> ${L[i][1]}</p><p>${L[i][2]}</p>`;[...$("steps").children].forEach((b, j) => b.setAttribute("aria-pressed", i === j)) }
+        step(0);
+
+        const Q = [
+            ["According to Gītā 4.13, the varṇas are divided by:", ["Guṇa and karma", "Family name", "Wealth and land"], 0],
+            ["How many qualities of a brāhmaṇa are named in Gītā 18.42?", ["Six", "Nine", "Thirty"], 1],
+            ["Which duty should a kṣatriya not take up?", ["Studying", "Giving charity", "Accepting charity"], 2],
+            ["Which verse says to identify varṇa by symptoms, even across birth?", ["ŚB 7.11.35", "Gītā 18.43", "Gītā 9.27"], 0],
+            ["The perfection of one's duty is:", ["Social rank", "Pleasing Hari", "Earning more"], 1],
+            ["What did Mahāprabhu say about the varṇāśrama answer?", ["It is the final goal", "It is false", "It is external; go further"], 2]];
+        let qi = 0, score = 0, done = false;
+        function qz() {
+            done = false; const q = Q[qi]; $("qNo").textContent = `Question ${qi + 1} of ${Q.length} · score ${score}`; $("qText").textContent = q[0]; $("qFb").textContent = ""; $("qOpts").innerHTML = ""; $("qNext").textContent = qi === Q.length - 1 ? "Finish" : "Next question";
+            q[1].forEach((o, i) => mk("qOpts", o, () => { if (done) return; done = true; if (i === q[2]) score++; $("qFb").textContent = i === q[2] ? "Correct." : "Not quite. The answer is: " + q[1][q[2]]; $("qNo").textContent = `Question ${qi + 1} of ${Q.length} · score ${score}` }))
+        }
+        $("qNext").onclick = () => { if ($("qNext").textContent === "Start again") { qi = 0; score = 0; return qz() } if (qi < Q.length - 1) { qi++; qz() } else { $("qText").textContent = `You scored ${score} of ${Q.length}.`; $("qOpts").innerHTML = ""; $("qFb").textContent = ""; $("qNext").textContent = "Start again" } };
+        qz();
+        const VB = "https://vedabase.io/en/library/", RX = /(Gītā|Bhāgavatam|ŚB|CC Madhya) (\d+)\.(\d+)(?:\.(\d+))?(?:[–-](\d+))?/g;
+        function url(m) { const [, w, a, b, c, e] = m; if (w === "Gītā") return VB + `bg/${a}/${b}/`; if (w === "CC Madhya") return VB + `cc/madhya/${a}/${b}/`; const g = (c === "8" && e === "12") || (c === "18" && e === "20"); return VB + `sb/${a}/${b}/${c}${g ? "-" + e : ""}/` }
+        function link(a, h) { a.href = h; a.target = "_blank"; a.rel = "noopener" }
+        function wire() {
+            document.querySelectorAll("div.verse").forEach(d => { const r = d.querySelector(".ref") || (d.previousElementSibling && d.previousElementSibling.matches(".ref") ? d.previousElementSibling : null); if (!r) return; RX.lastIndex = 0; const m = RX.exec(r.textContent); if (!m) return; const a = document.createElement("a"); a.className = d.className; link(a, url(m)); a.innerHTML = d.innerHTML + '<span class="go">Read on Vedabase ↗</span>'; d.replaceWith(a) });
+            const w = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT), list = []; let n;
+            while (n = w.nextNode()) { RX.lastIndex = 0; if (RX.test(n.data) && !n.parentElement.closest("a,button,summary,svg")) list.push(n) }
+            list.forEach(t => { const f = document.createDocumentFragment(); let last = 0, m; RX.lastIndex = 0; while (m = RX.exec(t.data)) { f.append(t.data.slice(last, m.index)); const a = document.createElement("a"); link(a, url(m)); a.textContent = m[0]; f.append(a); last = m.index + m[0].length } f.append(t.data.slice(last)); t.replaceWith(f) })
+        }
+        const mo = new MutationObserver(() => { mo.disconnect(); wire(); watch() });
+        function watch() { mo.observe(document.querySelector("main"), { childList: true, subtree: true, characterData: true }) }
+        wire(); watch();
+        $("moBtn").onclick = e => { const off = document.body.classList.toggle("still"); e.target.setAttribute("aria-pressed", off); e.target.textContent = off ? "Play animation" : "Pause animation" };
+        for (let i = 0; i < 10; i++) { const p = document.createElement("i"); p.className = "petal"; p.setAttribute("aria-hidden", "true"); p.style.left = (i * 10 + 3) + "%"; p.style.animationDuration = (11 + i % 5 * 2) + "s"; p.style.animationDelay = (-i * 2.3) + "s"; if (i % 2) p.style.background = "var(--yel)"; document.body.appendChild(p) }
+    </script>
+
+</body>
+
+</html>
