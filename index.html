@@ -596,19 +596,6 @@
             }
         }
 
-        @media(prefers-reduced-motion:reduce) {
-
-            *,
-            *::before,
-            *::after {
-                animation: none !important
-            }
-
-            .petal {
-                display: none
-            }
-        }
-
         a.verse {
             display: block;
             text-decoration: none;
@@ -803,7 +790,8 @@
             <p class="ref">Inquiries about the truth · a study guide from revealed scripture</p>
             <h1>Chātur-varṇya: four kinds of work, one purpose</h1>
             <p class="lead">Society is described as one body with four functions. A person's varṇa is recognised by
-                <b>guṇa</b> (qualities) and <b>karma</b> (work). The goal of all four is to please Śrī Hari.</p>
+                <b>guṇa</b> (qualities) and <b>karma</b> (work). The goal of all four is to please Śrī Hari.
+            </p>
             <div class="verse">
                 <div class="dv">चातुर्वर्ण्यं मया सृष्टं गुणकर्मविभागशः ।<br>तस्य कर्तारमपि मां विद्ध्यकर्तारमव्ययम् ॥
                 </div>
@@ -1244,6 +1232,7 @@
         function watch() { mo.observe(document.querySelector("main"), { childList: true, subtree: true, characterData: true }) }
         wire(); watch();
         $("moBtn").onclick = e => { const off = document.body.classList.toggle("still"); e.target.setAttribute("aria-pressed", off); e.target.textContent = off ? "Play animation" : "Pause animation" };
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) { $("moBtn").click(); $("moBtn").textContent = "▶ Play animation" }
         for (let i = 0; i < 10; i++) { const p = document.createElement("i"); p.className = "petal"; p.setAttribute("aria-hidden", "true"); p.style.left = (i * 10 + 3) + "%"; p.style.animationDuration = (11 + i % 5 * 2) + "s"; p.style.animationDelay = (-i * 2.3) + "s"; if (i % 2) p.style.background = "var(--yel)"; document.body.appendChild(p) }
     </script>
 
